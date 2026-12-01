@@ -1,0 +1,9 @@
+{
+  "all": true,
+  "include": ["backend/**"],
+  "exclude": ["test/**", "backend/scripts/**", "scripts/**"],
+  "reporter": ["text", "lcov", "html", "json-summary"],
+  "report-dir": "coverage",
+  "check-coverage": true,
+  "lines": 70
+}

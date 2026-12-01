@@ -1,0 +1,26 @@
+[
+  {
+    "matricula": 3001,
+    "nome": "Ada Padrão",
+    "tipo": "PADRAO",
+    "salarioBase": 3000,
+    "adicional": 0,
+    "salarioFinal": 3000
+  },
+  {
+    "matricula": 3002,
+    "nome": "Bia Comissão",
+    "tipo": "COMISSIONADO",
+    "salarioBase": 2500,
+    "adicional": 1000,
+    "salarioFinal": 3500
+  },
+  {
+    "matricula": 3003,
+    "nome": "Caio Produção",
+    "tipo": "PRODUCAO",
+    "salarioBase": 2000,
+    "adicional": 1000,
+    "salarioFinal": 3000
+  }
+]

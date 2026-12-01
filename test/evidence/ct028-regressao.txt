@@ -1,0 +1,9 @@
+CT028 — experimento HORISTA
+
+Branch criada: experimento/horista
+Resultado: testes unitários de regressão passaram (19/19) e npm run lint passou.
+Exemplo validado: salário-base 1.000 + 100 horas x 20/hora = 3.000.
+O experimento foi removido da branch main após salvar ct028-horista.patch.
+
+Limite: a integração com PostgreSQL e a cobertura integrada não foram executadas,
+pois o banco paggoapp_test não existe no PostgreSQL local disponível.

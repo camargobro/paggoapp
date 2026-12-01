@@ -1,48 +1,31 @@
-import { listar } from '../repository/colaboradorRepository.js';
-import { calcularSalario } from '../regraNegocios.js';
+import { listar, buscarPorMatricula } from '../repository/colaboradorRepository.js';
+import { montarFolha, resumir } from '../regraNegocios.js';
 
-export async function getFolhaDePagamento(req, res) {
+export async function getFolhaDePagamento(req, res, next) {
     try {
-        const colaboradores = await listar();
-        const folhaDePagamento = colaboradores.map(colaborador => {
-            const salarioFinal = calcularSalario(colaborador);
-            const adicional = salarioFinal - colaborador.salarioBase;
-
-            return {
-                matricula: colaborador.matricula,
-                nome: colaborador.nome,
-                tipo: colaborador.tipo,
-                salarioBase: colaborador.salarioBase,
-                adicional: adicional,
-                salarioFinal: salarioFinal
-            };
-        });
-
-        res.send(folhaDePagamento);
+        res.send(montarFolha(await listar()));
     } catch (error) {
-        res.status(500).send({ error: error.message });
+        next(error);
     }
 }
 
-export async function getResumoFolhaDePagamento(req, res) {
+export async function getResumoFolhaDePagamento(req, res, next) {
     try {
-        const colaboradores = await listar();
-        const resumo = colaboradores.reduce((acc, colaborador) => {
-            const salarioFinal = calcularSalario(colaborador);
-            acc.totalSalariosBase += colaborador.salarioBase;
-            acc.totalAdicionais += salarioFinal - colaborador.salarioBase;
-            acc.totalSalariosFinais += salarioFinal;
-            acc.totalPorTipo[colaborador.tipo] += salarioFinal;
-            return acc;
-        }, {
-            quantidadeColaboradores: colaboradores.length,
-            totalSalariosBase: 0,
-            totalAdicionais: 0,
-            totalSalariosFinais: 0,
-            totalPorTipo: { PADRAO: 0, COMISSIONADO: 0, PRODUCAO: 0 }
-        });
-        res.send(resumo);
+        res.send(resumir(montarFolha(await listar())));
     } catch (error) {
-        res.status(500).send({ error: error.message });
+        next(error);
+    }
+}
+
+export async function getFolhaDoColaborador(req, res, next) {
+    try {
+        const matricula = parseInt(req.params.matricula);
+        const colaborador = Number.isNaN(matricula) ? null : await buscarPorMatricula(matricula);
+        if (!colaborador) {
+            return res.status(404).send({ error: "Colaborador não encontrado" });
+        }
+        res.send(montarFolha([colaborador])[0]);
+    } catch (error) {
+        next(error);
     }
 }

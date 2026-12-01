@@ -1,0 +1,139 @@
+--- a/backend/regraNegocios.js
++++ b/backend/regraNegocios.js
+@@ -1,6 +1,6 @@
+ import { existeMatricula } from './repository/colaboradorRepository.js';
+ 
+-const TIPOS = ['PADRAO', 'COMISSIONADO', 'PRODUCAO'];
++const TIPOS = ['PADRAO', 'COMISSIONADO', 'PRODUCAO', 'HORISTA'];
+ 
+ export class ErroValidacao extends Error {
+     constructor(mensagem) {
+@@ -35,7 +35,9 @@
+         valorVendas,
+         percentualComissao,
+         quantidadeProduzida,
+-        valorPorUnidade
++        valorPorUnidade,
++        horasTrabalhadas,
++        valorPorHora
+     } = colaborador;
+ 
+     if (!matricula) {
+@@ -105,6 +107,24 @@
+         }
+     }
+ 
++    if (tipo === 'HORISTA') {
++        if (horasTrabalhadas === undefined || horasTrabalhadas === null) {
++            throw new ErroValidacao('Horas trabalhadas são obrigatórias');
++        }
++        exigirNumeroFinito(horasTrabalhadas, 'Horas trabalhadas devem ser um número finito');
++        if (horasTrabalhadas < 0) {
++            throw new ErroValidacao('Horas trabalhadas não podem ser negativas');
++        }
++
++        if (valorPorHora === undefined || valorPorHora === null) {
++            throw new ErroValidacao('Valor por hora é obrigatório');
++        }
++        exigirNumeroFinito(valorPorHora, 'Valor por hora deve ser um número finito');
++        if (valorPorHora < 0) {
++            throw new ErroValidacao('Valor por hora não pode ser negativo');
++        }
++    }
++
+     if (
+         verificarMatriculaDuplicada
+         && !ehAtualizacao
+@@ -126,6 +146,9 @@
+     } else if (tipo === 'PRODUCAO') {
+         salarioFinal = salarioBase
+             + colaborador.quantidadeProduzida * colaborador.valorPorUnidade;
++    } else if (tipo === 'HORISTA') {
++        salarioFinal = salarioBase
++            + colaborador.horasTrabalhadas * colaborador.valorPorHora;
+     } else {
+         throw new ErroValidacao('Tipo de colaborador inválido');
+     }
+--- a/test/unit/resumir.test.js
++++ b/test/unit/resumir.test.js
+@@ -15,7 +15,8 @@
+             porTipo: {
+                 PADRAO: { quantidade: 0, custo: 0 },
+                 COMISSIONADO: { quantidade: 0, custo: 0 },
+-                PRODUCAO: { quantidade: 0, custo: 0 }
++                PRODUCAO: { quantidade: 0, custo: 0 },
++                HORISTA: { quantidade: 0, custo: 0 }
+             }
+         });
+     });
+@@ -28,7 +29,8 @@
+         assert.deepEqual(resumo.porTipo, {
+             PADRAO: { quantidade: 1, custo: 3000 },
+             COMISSIONADO: { quantidade: 1, custo: 3500 },
+-            PRODUCAO: { quantidade: 1, custo: 3000 }
++            PRODUCAO: { quantidade: 1, custo: 3000 },
++            HORISTA: { quantidade: 0, custo: 0 }
+         });
+         assert.equal(
+             Object.values(resumo.porTipo).reduce((total, tipo) => total + tipo.custo, 0),
+--- a/test/integration/resumo.test.js
++++ b/test/integration/resumo.test.js
+@@ -16,7 +16,8 @@
+     assert.deepEqual(data.porTipo, {
+         PADRAO: { quantidade: 1, custo: 3000 },
+         COMISSIONADO: { quantidade: 1, custo: 3500 },
+-        PRODUCAO: { quantidade: 1, custo: 3000 }
++        PRODUCAO: { quantidade: 1, custo: 3000 },
++        HORISTA: { quantidade: 0, custo: 0 }
+     });
+     assert.equal(
+         Object.values(data.porTipo).reduce((total, modalidade) => total + modalidade.custo, 0),
+--- /dev/null
++++ b/test/unit/horista.test.js
+@@ -0,0 +1,46 @@
++import assert from 'node:assert/strict';
++import { describe, it } from 'node:test';
++import {
++    ErroValidacao,
++    calcularSalario,
++    montarFolha,
++    resumir,
++    validarColaborador
++} from '../../backend/regraNegocios.js';
++
++const horista = {
++    matricula: 7001,
++    nome: 'Helena Horista',
++    salarioBase: 1000,
++    tipo: 'HORISTA',
++    horasTrabalhadas: 100,
++    valorPorHora: 20
++};
++
++describe('experimento CT028: modalidade HORISTA', () => {
++    it('calcula folha e resumo sem alterar os cálculos existentes', () => {
++        assert.equal(calcularSalario(horista), 3000);
++        assert.deepEqual(montarFolha([horista])[0], {
++            matricula: 7001,
++            nome: 'Helena Horista',
++            tipo: 'HORISTA',
++            salarioBase: 1000,
++            adicional: 2000,
++            salarioFinal: 3000
++        });
++        assert.equal(resumir(montarFolha([horista])).custoTotal, 3000);
++    });
++
++    it('valida as horas e o valor por hora', async () => {
++        await assert.doesNotReject(() => validarColaborador(horista, {
++            verificarMatriculaDuplicada: false
++        }));
++        await assert.rejects(
++            validarColaborador({ ...horista, valorPorHora: -1 }, {
++                verificarMatriculaDuplicada: false
++            }),
++            (error) => error instanceof ErroValidacao
++                && error.message === 'Valor por hora não pode ser negativo'
++        );
++    });
++});

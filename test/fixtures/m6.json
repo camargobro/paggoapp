@@ -1,0 +1,46 @@
+[
+  {
+    "matricula": 3001,
+    "nome": "Ada Padrão",
+    "salarioBase": 3000,
+    "tipo": "PADRAO"
+  },
+  {
+    "matricula": 3002,
+    "nome": "Bia Comissão",
+    "salarioBase": 2500,
+    "tipo": "COMISSIONADO",
+    "valorVendas": 10000,
+    "percentualComissao": 10
+  },
+  {
+    "matricula": 3003,
+    "nome": "Caio Produção",
+    "salarioBase": 2000,
+    "tipo": "PRODUCAO",
+    "quantidadeProduzida": 100,
+    "valorPorUnidade": 10
+  },
+  {
+    "matricula": 3004,
+    "nome": "Dora Padrão",
+    "salarioBase": 2000,
+    "tipo": "PADRAO"
+  },
+  {
+    "matricula": 3005,
+    "nome": "Eli Comissão",
+    "salarioBase": 1000,
+    "tipo": "COMISSIONADO",
+    "valorVendas": 10000,
+    "percentualComissao": 10
+  },
+  {
+    "matricula": 3006,
+    "nome": "Fê Produção",
+    "salarioBase": 1000,
+    "tipo": "PRODUCAO",
+    "quantidadeProduzida": 150,
+    "valorPorUnidade": 10
+  }
+]

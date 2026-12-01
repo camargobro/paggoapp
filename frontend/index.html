@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +8,7 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header class="topbar">
@@ -45,111 +47,119 @@
         </section>
 
         <section class="panel view view-estreita hidden" id="view-cadastro">
-                <div class="panel-head">
-                    <h2 id="tituloForm">Novo colaborador</h2>
+            <div class="panel-head">
+                <h2 id="tituloForm">Novo colaborador</h2>
+            </div>
+
+            <form id="formColaborador" novalidate>
+                <div class="field-row">
+                    <div class="field field-sm">
+                        <label for="matricula">Matrícula</label>
+                        <input type="number" id="matricula" min="1" step="1" required>
+                    </div>
+                    <div class="field">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" required>
+                    </div>
                 </div>
 
-                <form id="formColaborador" novalidate>
-                    <div class="field-row">
-                        <div class="field field-sm">
-                            <label for="matricula">Matrícula</label>
-                            <input type="number" id="matricula" min="1" step="1" required>
-                        </div>
-                        <div class="field">
-                            <label for="nome">Nome</label>
-                            <input type="text" id="nome" required>
-                        </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="salarioBase">Salário base (R$)</label>
+                        <input type="number" id="salarioBase" step="0.01" min="0" required>
                     </div>
-
-                    <div class="field-row">
-                        <div class="field">
-                            <label for="salarioBase">Salário base (R$)</label>
-                            <input type="number" id="salarioBase" step="0.01" min="0" required>
-                        </div>
-                        <div class="field">
-                            <label for="tipo">Tipo</label>
-                            <select id="tipo">
-                                <option value="PADRAO">Padrão</option>
-                                <option value="COMISSIONADO">Comissionado</option>
-                                <option value="PRODUCAO">Produção</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div id="camposComissionado" class="field-row extra hidden">
-                        <div class="field">
-                            <label for="valorVendas">Valor das vendas (R$)</label>
-                            <input type="number" id="valorVendas" step="0.01" min="0" value="0">
-                        </div>
-                        <div class="field">
-                            <label for="percentualComissao">Comissão (%)</label>
-                            <input type="number" id="percentualComissao" step="0.01" min="0" value="0">
-                        </div>
-                    </div>
-
-                    <div id="camposProducao" class="field-row extra hidden">
-                        <div class="field">
-                            <label for="quantidadeProduzida">Qtd. produzida</label>
-                            <input type="number" id="quantidadeProduzida" min="0" value="0">
-                        </div>
-                        <div class="field">
-                            <label for="valorPorUnidade">Valor por unidade (R$)</label>
-                            <input type="number" id="valorPorUnidade" step="0.01" min="0" value="0">
-                        </div>
-                    </div>
-
-                    <p id="msgForm" class="msg" role="status"></p>
-
-                    <div class="actions">
-                        <button type="submit" id="btnSalvar" class="btn btn-primary">Salvar</button>
-                        <button type="button" id="btnLimpar" class="btn">Limpar</button>
-                    </div>
-                </form>
-            </section>
-
-        <section class="panel view hidden" id="view-colaboradores">
-                <div class="panel-head">
-                    <h2>Colaboradores</h2>
-                    <span id="contador" class="muted"></span>
-                </div>
-                <div class="filtros" role="search">
-                    <div class="field filtro-busca">
-                        <label for="busca">Buscar</label>
-                        <input type="search" id="busca" placeholder="Nome ou matrícula" autocomplete="off">
-                    </div>
-                    <div class="field filtro-tipo">
-                        <label for="filtroTipo">Tipo</label>
-                        <select id="filtroTipo">
-                            <option value="">Todos</option>
+                    <div class="field">
+                        <label for="tipo">Tipo</label>
+                        <select id="tipo">
                             <option value="PADRAO">Padrão</option>
                             <option value="COMISSIONADO">Comissionado</option>
                             <option value="PRODUCAO">Produção</option>
                         </select>
                     </div>
-                    <button type="button" id="btnLimparFiltros" class="btn" hidden>Limpar filtros</button>
                 </div>
-                <p id="msgLista" class="msg msg-auto" role="status"></p>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Mat.</th>
-                                <th>Nome</th>
-                                <th>Tipo</th>
-                                <th class="num">Salário base</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody id="tabelaColaboradores"></tbody>
-                    </table>
+
+                <div id="camposComissionado" class="field-row extra hidden">
+                    <div class="field">
+                        <label for="valorVendas">Valor das vendas (R$)</label>
+                        <input type="number" id="valorVendas" step="0.01" min="0" value="0">
+                    </div>
+                    <div class="field">
+                        <label for="percentualComissao">Comissão (%)</label>
+                        <input type="number" id="percentualComissao" step="0.01" min="0" value="0">
+                    </div>
                 </div>
-            </section>
+
+                <div id="camposProducao" class="field-row extra hidden">
+                    <div class="field">
+                        <label for="quantidadeProduzida">Qtd. produzida</label>
+                        <input type="number" id="quantidadeProduzida" min="0" value="0">
+                    </div>
+                    <div class="field">
+                        <label for="valorPorUnidade">Valor por unidade (R$)</label>
+                        <input type="number" id="valorPorUnidade" step="0.01" min="0" value="0">
+                    </div>
+                </div>
+
+                <p id="msgForm" class="msg" role="status"></p>
+
+                <div class="actions">
+                    <button type="submit" id="btnSalvar" class="btn btn-primary">Salvar</button>
+                    <button type="button" id="btnLimpar" class="btn">Limpar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel view hidden" id="view-colaboradores">
+            <div class="panel-head">
+                <h2>Colaboradores</h2>
+                <span id="contador" class="muted"></span>
+            </div>
+            <div class="filtros" role="search">
+                <div class="field filtro-busca">
+                    <label for="busca">Buscar</label>
+                    <input type="search" id="busca" placeholder="Nome ou matrícula" autocomplete="off">
+                </div>
+                <div class="field filtro-tipo">
+                    <label for="filtroTipo">Tipo</label>
+                    <select id="filtroTipo">
+                        <option value="">Todos</option>
+                        <option value="PADRAO">Padrão</option>
+                        <option value="COMISSIONADO">Comissionado</option>
+                        <option value="PRODUCAO">Produção</option>
+                    </select>
+                </div>
+                <button type="button" id="btnLimparFiltros" class="btn" hidden>Limpar filtros</button>
+            </div>
+            <p id="msgLista" class="msg msg-auto" role="status"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mat.</th>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th class="num">Salário base</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaColaboradores"></tbody>
+                </table>
+            </div>
+        </section>
 
         <section class="panel view hidden" id="view-folha">
             <div class="panel-head">
                 <h2>Folha de pagamento</h2>
                 <button type="button" id="btnGerarFolha" class="btn btn-primary">Gerar folha</button>
             </div>
+
+            <form id="formConsultaFolha" class="filtros" novalidate>
+                <div class="field field-sm">
+                    <label for="matriculaFolha">Matrícula</label>
+                    <input type="number" id="matriculaFolha" min="1" step="1">
+                </div>
+                <button type="submit" id="btnConsultarFolha" class="btn">Consultar</button>
+            </form>
 
             <p id="msgFolha" class="msg msg-auto" role="status"></p>
 
@@ -216,4 +226,5 @@
 
     <script type="module" src="app.js"></script>
 </body>
+
 </html>

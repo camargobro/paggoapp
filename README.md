@@ -71,6 +71,14 @@ A aplicação permite cadastrar, consultar, editar e excluir colaboradores, alé
 ```text
 paggoapp/
 ├── docker-compose.yml
+├── package.json
+├── .c8rc.json
+├── .env.test
+├── test/
+│   ├── helpers/
+│   ├── fixtures/
+│   ├── unit/
+│   └── integration/
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
@@ -80,10 +88,10 @@ paggoapp/
 │   └── favicon.png
 │
 ├── backend/
+│   ├── app.js                    # cria e configura o Express
 │   ├── index.js
 │   ├── db.js                      # conexão (Pool) com o PostgreSQL
 │   ├── regraNegocios.js
-│   ├── .env.example
 │   ├── sql/
 │   │   ├── schema.sql             # criação da tabela
 │   │   └── seed.sql               # dados iniciais de exemplo
@@ -101,8 +109,8 @@ paggoapp/
 
 ### Pré-requisitos
 
-- [Node.js](https://nodejs.org/) e **npm**
-- **PostgreSQL** 14+ — via [Docker](https://www.docker.com/) (recomendado) ou instalado localmente
+- [Node.js](https://nodejs.org/) **22** e **npm**
+- [Docker Compose](https://www.docker.com/) (recomendado para PostgreSQL 15)
 
 ### Passo a passo
 
@@ -116,17 +124,16 @@ paggoapp/
    ```bash
    docker compose up -d
    ```
-   *Sem Docker? Crie um banco e um usuário manualmente e ajuste a `DATABASE_URL` no próximo passo.*
+   O Compose cria `paggoapp` e `paggoapp_test`; testes automatizados usam somente o segundo.
 
 3. **Configure as variáveis de ambiente**
    ```bash
-   cd backend
    cp .env.example .env
    ```
    O conteúdo padrão já bate com o `docker-compose.yml`:
    ```
    PORT=3000
-   DATABASE_URL=postgresql://paggo:paggo123@localhost:5432/paggo
+   DATABASE_URL=postgresql://paggo:paggo123@localhost:5432/paggoapp
    ```
 
 4. **Instale as dependências e crie a tabela**
@@ -143,6 +150,34 @@ paggoapp/
    ```
 
 Acesse a aplicação em [http://localhost:3000](http://localhost:3000).
+
+### Testes
+
+Os testes unitários não precisam de PostgreSQL. Os testes de integração carregam
+`.env.test`, verificam o nome do banco na conexão antes de qualquer limpeza e
+executam em sequência. As massas M0, M3 e M6 restauram o banco antes dos cenários;
+M3 totaliza R$ 9.500 e M6, R$ 16.000.
+
+```bash
+npm test
+npm run lint
+
+# Suba o PostgreSQL antes dos testes de integração e cobertura
+docker compose up -d --wait
+npm run test:integration
+npm run test:cov
+
+# Recria exclusivamente paggoapp_test
+npm run db:test:reset
+npm run db:test:init
+```
+
+O comando `db:test:reset` lê `.env.test` e só permite recriar `paggoapp_test`
+em um host local. Nunca configure testes para apontar ao banco `paggoapp`.
+O `test:cov` executa testes unitários e de integração e falha se a cobertura
+de linhas do backend ficar abaixo de 70% ou a de `regraNegocios.js` abaixo de 90%.
+Os relatórios text, LCOV e HTML ficam em `coverage/`. O GitHub Actions executa
+lint, testes e cobertura em cada push e pull request.
 
 ---
 

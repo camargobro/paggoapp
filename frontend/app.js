@@ -257,16 +257,51 @@ async function gerarFolha() {
         const [folha, resumo] = await Promise.all([api('/folha'), api('/folha/resumo')]);
 
         renderFolha(folha);
-        renderResumo(resumo);
-
-        $('areaRelatorio').classList.remove('hidden');
-        $('folhaVazia').classList.add('hidden');
+        renderResumo(resumo, folha);
+        mostrarResumo(true);
+        mostrarRelatorio();
         btn.textContent = 'Recalcular';
     } catch (e) {
         mostrarMsg(`Erro ao gerar a folha: ${e.message}`, 'erro', 'msgFolha');
     } finally {
         btn.disabled = false;
     }
+}
+
+async function consultarFolha(event) {
+    event.preventDefault();
+    const btn = $('btnConsultarFolha');
+    const valor = $('matriculaFolha').value.trim();
+    mostrarMsg('', '', 'msgFolha');
+
+    if (!Number.isInteger(Number(valor)) || Number(valor) <= 0) {
+        mostrarMsg('Informe uma matrícula válida (número inteiro positivo).', 'erro', 'msgFolha');
+        return;
+    }
+
+    btn.disabled = true;
+
+    try {
+        const folha = await api(`/folha/${valor}`);
+
+        renderFolha([folha]);
+        mostrarResumo(false);
+        mostrarRelatorio();
+    } catch (e) {
+        mostrarMsg(e.message, 'erro', 'msgFolha');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+function mostrarRelatorio() {
+    $('areaRelatorio').classList.remove('hidden');
+    $('folhaVazia').classList.add('hidden');
+}
+
+function mostrarResumo(visivel) {
+    document.querySelectorAll('#areaRelatorio .resumo, #areaRelatorio .por-tipo')
+        .forEach((el) => el.classList.toggle('hidden', !visivel));
 }
 
 function renderFolha(folha) {
@@ -284,13 +319,16 @@ function renderFolha(folha) {
         : linhaMensagem(6, 'Nenhum colaborador cadastrado.');
 }
 
-function renderResumo(resumo) {
-    $('resumoQtd').textContent = resumo.quantidadeColaboradores;
-    $('resumoBase').textContent = brl(resumo.totalSalariosBase);
-    $('resumoAdicionais').textContent = brl(resumo.totalAdicionais);
-    $('resumoTotal').textContent = brl(resumo.totalSalariosFinais);
-    $('resumoPorTipo').innerHTML = Object.entries(resumo.totalPorTipo || {})
-        .map(([tipo, total]) => `${rotuloTipo(tipo)}: <strong>${brl(total)}</strong>`)
+function renderResumo(resumo, folha) {
+    const totalBase = folha.reduce((soma, f) => soma + f.salarioBase, 0);
+    const totalAdicionais = folha.reduce((soma, f) => soma + f.adicional, 0);
+
+    $('resumoQtd').textContent = resumo.quantidade;
+    $('resumoBase').textContent = brl(totalBase);
+    $('resumoAdicionais').textContent = brl(totalAdicionais);
+    $('resumoTotal').textContent = brl(resumo.custoTotal);
+    $('resumoPorTipo').innerHTML = Object.entries(resumo.porTipo || {})
+        .map(([tipo, { custo }]) => `${rotuloTipo(tipo)}: <strong>${brl(custo)}</strong>`)
         .join(' &nbsp;·&nbsp; ');
 }
 
@@ -328,6 +366,7 @@ function iniciar() {
     $('btnLimpar').addEventListener('click', limparFormulario);
     $('tipo').addEventListener('change', mudarCamposTipo);
     $('btnGerarFolha').addEventListener('click', gerarFolha);
+    $('formConsultaFolha').addEventListener('submit', consultarFolha);
     $('busca').addEventListener('input', renderTabela);
     $('filtroTipo').addEventListener('change', renderTabela);
     $('btnLimparFiltros').addEventListener('click', limparFiltros);
