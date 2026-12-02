@@ -1,36 +1,32 @@
 # Relatório Final de Qualidade
 
-**Data:** 2026-12-01  
-**Estado:** relatório de encerramento técnico parcial; entrega não aprovada.
+**Data da execução:** 2026-12-01
+**Resultado:** critérios automatizados de qualidade aprovados; entrega
+homologada com ressalvas.
 
-## Resultado
+## Indicadores
 
-- Meta configurada: 80% de cobertura de linhas do backend.
-- Meta de `regraNegocios.js`: 90%, mantida.
-- Última cobertura disponível: 59,73% agregado; regra de negócio em 98,2%.
-- Unitários: 17/17 aprovados.
-- Lint: aprovado.
-- Integração: bloqueada antes da execução funcional, porque falta
-  `paggoapp_test`.
-- Requisito de cobertura global: **não atingido**.
+| Indicador | Resultado | Meta | Situação |
+|---|---:|---:|---|
+| Testes automatizados | 28/28 | 100% aprovados | Aprovado |
+| Cobertura de linhas do backend | 90,04% | 80% | Aprovado |
+| Cobertura de `regraNegocios.js` | 100% | 90% | Aprovado |
+| Cobertura de branches | 80,59% | — | Informativo |
+| Cobertura de funções | 96,42% | — | Informativo |
+| ESLint | Sem erros | Sem erros | Aprovado |
 
-## Risco e ação corretiva
+Os 32 casos estão consolidados como 25 aprovados, 3 parciais (CT012, CT013 e
+CT018), 3 pendentes (CT011, CT027 e CT031) e 1 documentado (CT028).
 
-O PostgreSQL local aceita conexão, mas a role `paggo` não tem privilégio
-`CREATEDB`; `docker` também não está instalado nesta máquina. Um administrador
-deve criar `paggoapp_test` com proprietário `paggo`, ou disponibilizar Docker
-com PostgreSQL 15. Não se deve apontar testes para o database de desenvolvimento
-chamado `paggo` ou `paggoapp`.
+## Não conformidades e risco residual
 
-Após liberar o banco, executar:
+BUG001 está corrigido: a execução completa usou o banco isolado
+`paggoapp_test`. BUG002–BUG004 permanecem abertos e descritos no Registro de
+Defeitos. Os casos manuais e parcialmente executados ainda requerem evidências
+para que as ressalvas sejam removidas.
 
-```sh
-npm run db:test:init
-npm run test:cov
-```
+## Evidências
 
-## Artefatos
-
-`Relatorios_Cobertura/` contém os relatórios gerados pela tentativa que falhou
-na precondição de banco. São evidência diagnóstica, não um relatório de
-aprovação. Atualizar o pacote após executar a suíte completa.
+As saídas integrais dos comandos estão em `../04_Testes/Evidencias/`.
+Relatórios text, LCOV, HTML e JSON atualizados estão em
+`Relatorios_Cobertura/`; foram gerados pela execução que concluiu 28/28 testes.

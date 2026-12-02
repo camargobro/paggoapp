@@ -2,21 +2,20 @@
 
 **Data:** 2026-12-01  
 **Comando:** `npm run test:cov`  
-**Estado:** falhou por pré-condição de ambiente; relatório parcial.
+**Estado:** aprovado.
 
 | Indicador | Resultado | Meta |
 |---|---:|---:|
-| Testes unitários | 17 aprovados | Todos |
-| Arquivos/suítes de integração | 6 não iniciaram | Todos |
-| Cobertura agregada incluída | 59,73% | 80% |
-| `regraNegocios.js` | 98,2% | 90% |
+| Testes unitários | 17/17 aprovados | Todos |
+| Testes de integração | 11/11 aprovados | Todos |
+| Total | 28/28 aprovados | Todos |
+| Cobertura de linhas do backend | 90,04% | 80% |
+| Cobertura de `regraNegocios.js` | 100% | 90% |
+| Branches | 80,59% | — |
+| Funções | 96,42% | — |
 
-As suítes de integração foram bloqueadas com erro PostgreSQL `3D000`, pois o
-banco `paggoapp_test` não existe. A tentativa de criar o database retornou
-`42501` (permissão negada para `CREATE DATABASE`). O Docker CLI não está
-instalado neste ambiente.
-
-Arquivos ao lado deste registro (`coverage-summary.json`, `lcov.info` e
-`lcov-report/`) são os artefatos produzidos pela execução parcial. Eles não
-comprovam a aprovação da meta de cobertura. Reexecutar após disponibilizar um
-PostgreSQL de testes e substituir estes artefatos.
+O banco de teste `paggoapp_test` foi utilizado pela execução; os testes de
+integração terminaram sem falhas. Os arquivos `coverage-summary.json`,
+`lcov.info` e `lcov-report/` ao lado deste registro foram substituídos pelos
+relatórios dessa execução. A saída completa do comando está em
+`../../04_Testes/Evidencias/saida-test-cov.txt`.

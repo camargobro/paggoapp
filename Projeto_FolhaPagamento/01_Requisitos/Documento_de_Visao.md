@@ -1,8 +1,7 @@
 # Documento de Visão — Paggo
 
-**Versão:** 1.0 (documentação de trabalho)  
-**Data:** 2026-12-01  
-**Estado:** baseado no comportamento atual do repositório; validar com o solicitante.
+**Versão:** 1.1
+**Data:** 2026-12-01
 
 ## 1. Objetivo
 
@@ -21,28 +20,28 @@ Inclui CRUD de colaboradores, validação de dados, persistência PostgreSQL,
 cálculo individual e coletivo da folha, resumo por modalidade e interface web.
 
 Não inclui autenticação/autorização, integração bancária, cálculo de impostos,
-exportação contábil nem implantação em produção; esses itens não foram
-especificados nem observados na implementação atual.
+exportação contábil nem implantação em produção.
 
 ## 4. Premissas e restrições
 
 - Aplicação Node.js 22, Express e PostgreSQL.
-- A configuração local de desenvolvimento usa `paggoapp`; testes devem usar
-  exclusivamente um banco cujo nome termine em `_test` (padrão: `paggoapp_test`).
+- Testes automatizados usam exclusivamente banco cujo nome termina em `_test`
+  (padrão: `paggoapp_test`); a conexão real é verificada antes da limpeza.
 - O usuário PostgreSQL `paggo` é uma conta/role, não o nome do banco de teste.
 - A aplicação valida entradas no backend e persiste os dados no PostgreSQL.
 
 ## 5. Critérios de sucesso
 
-1. As operações de cadastro, consulta, atualização e exclusão funcionam.
+1. Cadastro, consulta, atualização e exclusão funcionam.
 2. Os três cálculos de remuneração produzem resultados consistentes.
 3. M3 totaliza R$ 9.500 e M6 totaliza R$ 16.000.
-4. A suíte de testes conclui sem erros e a cobertura de linhas do backend atinge
-   pelo menos 80%; `regraNegocios.js` mantém o limite de 90%.
-5. Testes automatizados não podem alterar o banco de desenvolvimento.
+4. A suíte automatizada conclui sem erros e a cobertura alcança ao menos 80%
+   no backend e 90% em `regraNegocios.js`.
+5. Testes automatizados não alteram o banco de desenvolvimento.
 
-## 6. Riscos conhecidos
+## 6. Situação e riscos
 
-A validação integrada depende de PostgreSQL acessível e de `paggoapp_test`
-criado com permissões adequadas. Na execução registrada em 2026-12-01, esse
-banco não existia e a role configurada não tinha permissão para criá-lo.
+Na execução de 2026-12-01, os 28 testes automatizados passaram e a cobertura
+atingiu 90,04% no backend; o lint também passou. BUG002–BUG004 e os cenários
+manuais/parciais listados no plano de testes permanecem como ressalvas para a
+homologação final.

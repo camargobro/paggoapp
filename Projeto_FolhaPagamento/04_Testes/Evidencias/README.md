@@ -1,14 +1,15 @@
 # Evidências de teste
 
-## Execuções registradas
+## Execuções automatizadas — 2026-12-01
 
-- Relatórios text, LCOV, HTML e resumo JSON da última tentativa de cobertura
-  estão em `../../10_Qualidade/Relatorios_Cobertura/`.
-- A tentativa foi parcial: as suítes de integração pararam antes dos cenários,
-  pois `paggoapp_test` não existe no servidor local.
-- A regressão exploratória CT028 está em
-  `../../../test/evidence/ct028-regressao.txt`; o diff está em
+- `saida-test-cov.txt`: saída integral de `npm run test:cov`; 28/28 testes
+  aprovados, cobertura backend de 90,04% e `regraNegocios.js` em 100%.
+- `saida-lint.txt`: saída de `npm run lint`; aprovado sem erros.
+- Relatórios text/HTML, LCOV e JSON de cobertura:
+  `../../10_Qualidade/Relatorios_Cobertura/`.
+- Evidência do experimento CT028:
+  `../../../test/evidence/ct028-regressao.txt`; patch em
   `../../../test/evidence/ct028-horista.patch`.
 
-Não usar estes relatórios parciais como comprovação de que o limite de 80% foi
-atingido.
+As execuções automatizadas não substituem as evidências manuais de CT011,
+CT012, CT013, CT018, CT027 e CT031; consultar a matriz de casos de teste.

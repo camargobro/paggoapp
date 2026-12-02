@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">35.71% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>10/28</span>
+                <span class='fraction'>28/28</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">75% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>3/4</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
-                <span class="quiet">Branches</span>
+                <span class="quiet">Functions</span>
                 <span class='fraction'>1/1</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
-                <span class="quiet">Functions</span>
-                <span class='fraction'>0/1</span>
-            </div>
-        
-            
-            <div class='fl pad1y space-right2'>
-                <span class="strong">35.71% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>10/28</span>
+                <span class='fraction'>28/28</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -101,24 +101,24 @@
 <span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -128,25 +128,25 @@ import { tratarErros } from './middlewares/tratadorErros.js';
 &nbsp;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 &nbsp;
-export <span class="fstat-no" title="function not covered" >function createApp() {</span>
-<span class="cstat-no" title="statement not covered" >    const app = express();</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >    app.use(express.json());</span>
-<span class="cstat-no" title="statement not covered" >    app.use((req, res, next) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >        res.header('Access-Control-Allow-Origin', '*');</span>
-<span class="cstat-no" title="statement not covered" >        res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');</span>
-<span class="cstat-no" title="statement not covered" >        res.header('Access-Control-Allow-Headers', 'Content-Type');</span>
-<span class="cstat-no" title="statement not covered" >        if (req.method === 'OPTIONS') return res.sendStatus(204);</span>
-<span class="cstat-no" title="statement not covered" >        next();</span>
-<span class="cstat-no" title="statement not covered" >    });</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >    app.use('/colaboradores', colaboradorRouter);</span>
-<span class="cstat-no" title="statement not covered" >    app.use('/folha', folhaPagamentoRouter);</span>
-<span class="cstat-no" title="statement not covered" >    app.use(express.static(path.join(__dirname, '../frontend')));</span>
-<span class="cstat-no" title="statement not covered" >    app.use(tratarErros);</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >    return app;</span>
-<span class="cstat-no" title="statement not covered" >}</span>
+export function createApp() {
+    const app = express();
+&nbsp;
+    app.use(express.json());
+    app.use((req, res, next) =&gt; {
+        res.header('Access-Control-Allow-Origin', '*');
+        res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+        res.header('Access-Control-Allow-Headers', 'Content-Type');
+        if (req.method === 'OPTIONS') <span class="branch-0 cbranch-no" title="branch not covered" >return res.sendStatus(204);</span>
+        next();
+    });
+&nbsp;
+    app.use('/colaboradores', colaboradorRouter);
+    app.use('/folha', folhaPagamentoRouter);
+    app.use(express.static(path.join(__dirname, '../frontend')));
+    app.use(tratarErros);
+&nbsp;
+    return app;
+}
 &nbsp;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -154,7 +154,7 @@ export <span class="fstat-no" title="function not covered" >function createApp()
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-02T00:49:54.705Z
+                at 2026-12-02T01:52:51.868Z
             </div>
         <script src="../prettify.js"></script>
         <script>

@@ -1,14 +1,12 @@
-# Registro de Defeitos e Bloqueios
+# Registro de Defeitos
 
-| ID | Descrição | Classificação | Estado |
+| ID | Descrição | Estado | Observação |
 |---|---|---|---|
-| BUG001 | Banco `paggoapp_test` não existe no PostgreSQL local; a role `paggo` não tem permissão para criá-lo. | Bloqueio de ambiente, não defeito funcional confirmado | Aberto |
+| BUG001 | Ambiente de teste sem banco isolado `paggoapp_test`, impedindo a execução segura da integração. | Corrigido | O banco de teste foi disponibilizado; a suíte completa passou (28/28). |
+| BUG002 | Valor padrão de `DATABASE_URL` aponta para o banco `paggo`, divergindo do banco de desenvolvimento documentado (`paggoapp`). | Aberto | Alinhar a configuração padrão e a documentação sem alterar a proteção do banco de testes. |
+| BUG003 | Inconsistência no nome/capitalização do controller e no tratamento de erros. | Aberto | Padronizar nomes e respostas de erro e adicionar regressão focada. |
+| BUG004 | Mensagem de validação para matrícula zero não descreve precisamente a restrição. | Aberto | Ajustar a mensagem e manter a validação de inteiro positivo. |
 
-Não foram registrados defeitos funcionais confirmados nesta execução. Os casos
-que não chegaram a executar devem permanecer como bloqueados, não como aprovados.
-
-## Ação para BUG001
-
-Um administrador PostgreSQL deve criar `paggoapp_test` com proprietário `paggo`,
-ou deve ser disponibilizado Docker/PostgreSQL 15. Depois, executar
-`npm run db:test:init` e repetir `npm run test:cov`.
+BUG001 é considerado corrigido para esta execução porque a conexão segura com
+`paggoapp_test` foi utilizada e os testes de integração concluíram. BUG002 a
+BUG004 permanecem ressalvas registradas, sem alterações nesta tarefa.

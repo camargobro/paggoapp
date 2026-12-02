@@ -1,7 +1,7 @@
 # EAP e cronograma de trabalho
 
-**Planejamento indicativo:** estimativas abaixo não representam datas ou
-aprovações já realizadas.
+**Planejamento indicativo:** durações estimadas; não representam datas
+contratuais.
 
 ## Estrutura Analítica do Projeto
 
@@ -24,15 +24,16 @@ aprovações já realizadas.
    5.2 Homologação  
    5.3 Apresentação
 
-## Cronograma estimado
+## Cronograma estimado e situação
 
-| Fase | Duração estimada | Estado observado |
+| Fase | Duração estimada | Estado registrado |
 |---|---:|---|
-| Requisitos e análise | 1 semana | Documentação consolidada; validar com equipe |
-| Projeto e arquitetura | 1 semana | Implementação existente documentada |
+| Requisitos e análise | 1 semana | Documentação consolidada |
+| Projeto e arquitetura | 1 semana | Implementação documentada |
 | Implementação | 2 semanas | Aplicação existente |
-| Testes e qualidade | 1 semana | Unitários/lint executados; integração bloqueada pelo DB |
-| Homologação e entrega | 1 semana | Pendente de execução e assinaturas |
+| Testes e qualidade | 1 semana | 28/28 testes, 90,04% de cobertura e lint aprovado |
+| Homologação e entrega | 1 semana | Homologado com ressalvas; testes manuais e BUG002–BUG004 pendentes |
 
-Dependência crítica: disponibilizar PostgreSQL de testes e concluir a suíte de
-cobertura antes da homologação.
+Não há bloqueio atual de integração. As atividades residuais para encerrar a
+entrega são completar CT011, CT012, CT013, CT018, CT027 e CT031 e tratar os
+defeitos abertos registrados na homologação.
