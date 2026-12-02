@@ -7,7 +7,10 @@ import { fileURLToPath } from 'url';
 import pool from '../db.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const sql = (arquivo) => readFile(path.join(__dirname, '../sql', arquivo), 'utf8');
+const sql = (arquivo) => readFile(
+    path.join(__dirname, '../../Projeto_FolhaPagamento/06_Banco_Dados', arquivo),
+    'utf8'
+);
 
 try {
     await pool.query(await sql('schema.sql'));

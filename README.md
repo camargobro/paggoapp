@@ -79,6 +79,18 @@ paggoapp/
 │   ├── fixtures/
 │   ├── unit/
 │   └── integration/
+├── Projeto_FolhaPagamento/
+│   ├── 01_Requisitos/            # Visão e ERS
+│   ├── 02_Analise/               # Diagramas UML
+│   ├── 03_Projeto/               # Arquitetura e planejamento
+│   ├── 04_Testes/                # Plano, CTs e evidências
+│   ├── 05_Codigo_Fonte/          # Mapa do código executável na raiz
+│   ├── 06_Banco_Dados/           # Schema e seed SQL
+│   ├── 07_Executavel/             # Instruções de execução
+│   ├── 08_Manuais/                # Manuais do usuário e técnico
+│   ├── 09_Homologacao/            # Defeitos, revisão e aceite
+│   ├── 10_Qualidade/              # PGQ e relatórios
+│   └── 11_Apresentacao/           # Roteiro da apresentação
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
@@ -86,15 +98,11 @@ paggoapp/
 │   ├── logo.png
 │   ├── logo-claro.png
 │   └── favicon.png
-│
 ├── backend/
 │   ├── app.js                    # cria e configura o Express
 │   ├── index.js
 │   ├── db.js                      # conexão (Pool) com o PostgreSQL
 │   ├── regraNegocios.js
-│   ├── sql/
-│   │   ├── schema.sql             # criação da tabela
-│   │   └── seed.sql               # dados iniciais de exemplo
 │   ├── scripts/initDb.js          # npm run db:init
 │   ├── repository/colaboradorRepository.js
 │   ├── controller/
@@ -175,9 +183,13 @@ npm run db:test:init
 O comando `db:test:reset` lê `.env.test` e só permite recriar `paggoapp_test`
 em um host local. Nunca configure testes para apontar ao banco `paggoapp`.
 O `test:cov` executa testes unitários e de integração e falha se a cobertura
-de linhas do backend ficar abaixo de 70% ou a de `regraNegocios.js` abaixo de 90%.
+de linhas do backend ficar abaixo de 80% ou a de `regraNegocios.js` abaixo de 90%.
 Os relatórios text, LCOV e HTML ficam em `coverage/`. O GitHub Actions executa
 lint, testes e cobertura em cada push e pull request.
+
+Documentos acadêmicos, SQL, manuais e relatórios de qualidade estão em
+`Projeto_FolhaPagamento/`; os comandos e o código executável permanecem na raiz
+para manter compatibilidade com npm, Docker e CI.
 
 ---
 

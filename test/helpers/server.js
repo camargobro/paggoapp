@@ -14,7 +14,7 @@ export async function loadFixture(name) {
 export async function startTestServer({ reset = true, initialData = [] } = {}) {
     await assertTestDatabase();
     const schema = await readFile(
-        path.join(__dirname, '../../backend/sql/schema.sql'),
+        path.join(__dirname, '../../Projeto_FolhaPagamento/06_Banco_Dados/schema.sql'),
         'utf8'
     );
     await pool.query(schema);

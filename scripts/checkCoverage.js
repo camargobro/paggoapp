@@ -11,9 +11,9 @@ if (!rulePath) {
 
 const backendLines = report.total.lines.pct;
 const ruleLines = report[rulePath].lines.pct;
-console.log(`Cobertura backend: ${backendLines}% (mínimo 70%)`);
+console.log(`Cobertura backend: ${backendLines}% (mínimo 80%)`);
 console.log(`Cobertura regraNegocios.js: ${ruleLines}% (mínimo 90%)`);
 
-if (backendLines < 70 || ruleLines < 90) {
+if (backendLines < 80 || ruleLines < 90) {
     process.exitCode = 1;
 }
